@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercícios de Strings</title>
+</head>
+<body>
+  <h1>Exercícios de Strings</h1>
+  <button onclick="executar()">Executar atividade</button>
+
+  <script>
+    function executar() {
+
+      const nome = prompt("Digite seu nome completo:");
+      const nomeSemEspacos = nome.replace(/\s/g, "");
+      alert("Primeira letra: " + nome.charAt(0));
+      alert("Última letra: " + nome.charAt(nome.length - 1));
+      alert("Quantidade de letras (sem espaços): " + nomeSemEspacos.length);
+
+      const frase = prompt("Digite uma frase:");
+      alert("Maiúsculas: " + frase.toUpperCase());
+      alert("Minúsculas: " + frase.toLowerCase());
+      alert("Primeiros 10 caracteres: " + frase.substring(0, 10));
+
+      const lista = prompt("Digite várias palavras separadas por vírgula:");
+      const palavras = lista.split(","); 
+      alert("Array de palavras: " + palavras);
+      alert("Quantidade de palavras: " + palavras.length);
+
+      const frase2 = prompt("Digite uma frase:");
+      const palavra2 = prompt("Digite uma palavra para procurar:");
+      const contem = frase2.toLowerCase().includes(palavra2.toLowerCase());
+      alert("A palavra está na frase? " + contem);
+
+      const frase3 = prompt("Digite uma frase que termine com ponto final:");
+      const terminaComPonto = frase3.trim().endsWith(".");
+      alert("Termina com ponto? " + terminaComPonto);
+
+
+      const numeroTexto = prompt("Digite um número com vírgula (ex: 3,14):");
+      const numeroConvertido = numeroTexto.replace(",", "."); 
+      const numeroFloat = parseFloat(numeroConvertido);
+      alert("Número convertido: " + numeroFloat);
+
+      const frase4 = prompt("Digite uma frase para trocar 'a' por '@':");
+      const fraseTrocada = frase4.replace(/a/gi, "@");
+      alert("Frase modificada: " + fraseTrocada);
+    }
+  </script>
+</body>
+</html>

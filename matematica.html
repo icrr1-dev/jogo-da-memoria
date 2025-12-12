@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercícios Operações Matemáticas</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #45a049; }
+        .resultado { background: #f0f8ff; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #2196F3; }
+    </style>
+</head>
+<body>
+    <h1>Exercícios Operações Matemáticas</h1>
+
+    <div>
+        <h3>1. Soma de dois números</h3>
+        <button onclick="ex1()">Executar Ex 1</button>
+        <div id="res1" class="resultado"></div>
+    </div>
+
+    <div>
+        <h3>2. Subtração</h3>
+        <button onclick="ex2()">Executar Ex 2</button>
+        <div id="res2" class="resultado"></div>
+    </div>
+
+
+    <div>
+        <h3>3. Multiplicação fracionada</h3>
+        <button onclick="ex3()">Executar Ex 3</button>
+        <div id="res3" class="resultado"></div>
+    </div>
+
+    <div>
+        <h3>4. Divisão, Resto e Potência</h3>
+        <button onclick="ex4()">Executar Ex 4</button>
+        <div id="res4" class="resultado"></div>
+    </div>
+
+    <div>
+        <h3>5. DESAFIO - Todas as operações</h3>
+        <button onclick="ex5()">Executar Desafio</button>
+        <div id="res5" class="resultado"></div>
+    </div>
+
+    <script>
+
+        function ex1() {
+            let n1 = Number(prompt('Digite o 1º número:'));
+            let n2 = Number(prompt('Digite o 2º número:'));
+            let soma = n1 + n2;
+            document.getElementById('res1').innerHTML = 
+                `<strong>Soma:</strong> ${n1} + ${n2} = ${soma}`;
+        }
+
+        function ex2() {
+            let n1 = Number(prompt('Digite o 1º número:'));
+            let n2 = Number(prompt('Digite o 2º número:'));
+            let sub = n1 - n2;
+            document.getElementById('res2').innerHTML = 
+                `<strong>Subtração:</strong> ${n1} - ${n2} = ${sub}`;
+        }
+
+        function ex3() {
+            let n1 = Number.parseFloat(prompt('Digite o 1º número fracionado:'));
+            let n2 = Number.parseFloat(prompt('Digite o 2º número fracionado:'));
+            let mult = n1 * n2;
+            document.getElementById('res3').innerHTML = 
+                `<strong>Multiplicação:</strong> ${n1} × ${n2} = ${mult}`;
+        }
+
+        function ex4() {
+            let n1 = Number(prompt('Digite a base:'));
+            let n2 = Number(prompt('Digite o expoente:'));
+            let div = n1 / n2;
+            let resto = n1 % n2;
+            let pot = n1 ** n2;
+            
+            document.getElementById('res4').innerHTML = `
+                <strong>Divisão:</strong> ${n1} ÷ ${n2} = ${div}<br>
+                <strong>Resto:</strong> ${n1} % ${n2} = ${resto}<br>
+                <strong>Potência:</strong> ${n1}<sup>${n2}</sup> = ${pot}
+            `;
+        }
+
+        function ex5() {
+            let n1 = Number(prompt('Digite o 1º número:'));
+            let n2 = Number(prompt('Digite o 2º número:'));
+            
+            let soma = n1 + n2;
+            let sub = n1 - n2;
+            let mult = n1 * n2;
+            let div = n2 !== 0 ? n1 / n2 : 'Erro';
+            let resto = n1 % n2;
+            let pot = n1 ** n2;
+            
+            const resultado = `
+                <strong>TODAS AS OPERAÇÕES:</strong><br>
+                Soma: ${n1} + ${n2} = ${soma}<br>
+                Subtração: ${n1} - ${n2} = ${sub}<br>
+                Multiplicação: ${n1} × ${n2} = ${mult}<br>
+                Divisão: ${n1} ÷ ${n2} = ${div}<br>
+                Resto: ${n1} % ${n2} = ${resto}<br>
+                ⚡otência: ${n1}<sup>${n2}</sup> = ${pot}
+            `;
+            
+            document.getElementById('res5').innerHTML = resultado;
+            alert(resultado);
+        }
+    </script>
+</body>
+</html>

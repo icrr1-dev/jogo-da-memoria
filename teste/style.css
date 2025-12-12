@@ -1,0 +1,84 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    }
+    
+    .content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    }
+    
+    .content.initial {
+    background-image: url('image/mapa_mundi.jpg')
+    }
+    
+    .content div {
+    position: relative;
+    z-index: 2;
+    color: #fff; /* Texto branco para contraste */
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); /* Sombra para legibilidade */
+    background-color: rgba(0, 0, 0, 0.4); /* Fundo semitransparente para contraste */
+    padding: 20px;
+    border-radius: 10px;
+    }
+    
+    .timeline {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    background-color: #e2e2e2;
+    overflow-x: scroll;
+    white-space: nowrap;
+    border-top: 2px solid #ffffff;
+    padding: 20px 0;
+    }
+    
+    .timeline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #ffffff;
+    transform: translateY(-50%);
+    z-index: 1;
+    }
+    
+    .timeline .event {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-color: #007BFF;
+    border-radius: 50%;
+    margin: 0 40px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    }
+    
+    .timeline .event:hover {
+    background-color: #0056b3;
+    }
+    
+    .timeline .event:after {
+    content: attr(data-year);
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15
+    }

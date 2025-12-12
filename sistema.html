@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multa Velocidade</title>
+</head>
+<body>
+    <h2>Verificar Multa</h2>
+    
+    Velocidade: <input type="number" id="vel">
+    <button onclick="checar()">Verificar</button>
+    
+    <div id="mostraVel"></div>
+    <div id="multa"></div>
+    <div id="msg"></div>
+
+    <script>
+    function checar() {
+        let vel = Number(document.getElementById('vel').value);
+        let limite = 100;
+        
+        // MOSTRA A VELOCIDADE
+        document.getElementById('mostraVel').innerHTML = 
+            "<strong>Sua velocidade:</strong> " + vel + " km/h";
+        
+        // MOSTRA SE ESTÁ MULTADA
+        if (vel > limite) {
+            document.getElementById('multa').innerHTML = 
+                "<strong>MULTADA! Você está acima da velocidade permitida</strong> (" + (vel-limite) + "km/h acima)";
+            document.getElementById('msg').innerHTML = "Dirija com segurança!";
+        } else {
+            document.getElementById('multa').innerHTML = 
+                "<strong>Você está dentro da velocidade permitida!</strong>";
+            document.getElementById('msg').innerHTML = "Continue dirigindo com segurança!";
+        }
+    }
+    </script>
+</body>
+</html>

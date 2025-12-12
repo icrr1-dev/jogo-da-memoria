@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora Switch Case</title>
+</head>
+<body>
+    <h2>Calculadora</h2>
+    
+    Número 1: <input type="number" id="num1"><br><br>
+    <select id="operador">
+        <option value="+">Soma (+)</option>
+        <option value="-">Subtração (-)</option>
+        <option value="*">Multiplicação (*)</option>
+        <option value="/">Divisão (/)</option>
+    </select><br><br>
+    
+    Número 2: <input type="number" id="num2"><br><br>
+    <button onclick="calcular()">Calcular</button>
+    
+    <p id="resultado"></p>
+
+    <script>
+    function calcular() {
+        let n1 = Number(document.getElementById('num1').value);
+        let n2 = Number(document.getElementById('num2').value);
+        let op = document.getElementById('operador').value;
+        let res = document.getElementById('resultado');
+        
+        switch(op) {
+            case '+':
+                res.innerHTML = `<strong>Resultado: ${n1 + n2}</strong>`;
+                break;
+            case '-':
+                res.innerHTML = `<strong>Resultado: ${n1 - n2}</strong>`;
+                break;
+            case '*':
+                res.innerHTML = `<strong>Resultado: ${n1 * n2}</strong>`;
+                break;
+            case '/':
+                if(n2 == 0) {
+                    res.innerHTML = "<strong style='color:red'>Erro: Divisão por zero!</strong>";
+                } else {
+                    res.innerHTML = `<strong>Resultado: ${n1 / n2}</strong>`;
+                }
+                break;
+            default:
+                res.innerHTML = "<strong>Operador inválido!</strong>";
+        }
+    }
+    </script>
+</body>
+</html>
